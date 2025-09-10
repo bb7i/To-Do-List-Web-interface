@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>To-Do</title>
+	<link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+	<header class="topbar">
+		<div class="brand">To-Do</div>
+		<div class="actions">
+			<select id="lang-select">
+				<option value="en">EN</option>
+				<option value="ru">RU</option>
+			</select>
+			<button id="login-btn" data-i18n="login">Login</button>
+			<button id="reset-btn" class="hidden" data-i18n="resetPassword">Reset Password</button>
+			<button id="logout-btn" class="hidden" data-i18n="logout">Logout</button>
+		</div>
+	</header>
+
+	<main class="container">
+		<section class="panel">
+			<h2 data-i18n="filters">Filters</h2>
+			<div class="row">
+				<label><span data-i18n="status">Status</span>
+					<select id="status-filter">
+						<option value="" data-i18n="all">All</option>
+						<option value="false" data-i18n="active">Active</option>
+						<option value="true" data-i18n="completed">Completed</option>
+					</select>
+				</label>
+				<label><span data-i18n="category">Category</span>
+					<select id="category-filter"></select>
+				</label>
+				<label><span data-i18n="order">Order</span>
+					<select id="order-filter">
+						<option value="-created_at" data-i18n="newest">Newest</option>
+						<option value="created_at" data-i18n="oldest">Oldest</option>
+						<option value="priority" data-i18n="priorityAsc">Priority </option>
+						<option value="-priority" data-i18n="priorityDesc">Priority </option>
+					</select>
+				</label>
+				<button id="export-csv">CSV</button>
+				<button id="export-pdf">PDF</button>
+			</div>
+		</section>
+
+		<section class="panel">
+			<div class="row between">
+				<h2 data-i18n="tasks">Tasks</h2>
+				<button id="add-task" data-i18n="addTask">Add Task</button>
+			</div>
+			<ul id="tasks-list" class="list"></ul>
+		</section>
+
+		<section class="panel">
+			<div class="row between">
+				<h2 data-i18n="categories">Categories</h2>
+				<div>
+					<input id="new-category-name" placeholder="Name" />
+					<button id="add-category" data-i18n="add">Add</button>
+				</div>
+			</div>
+			<ul id="categories-list" class="list"></ul>
+		</section>
+	</main>
+
+	<!-- Task Modal -->
+	<div id="modal" class="modal hidden">
+		<div class="modal-content">
+			<h3 id="modal-title" data-i18n="task"></h3>
+			<input id="task-title" placeholder="Title" />
+			<textarea id="task-desc" placeholder="Description"></textarea>
+			<label data-i18n="priority">Priority</label>
+			<select id="task-priority">
+				<option value="1" data-i18n="low">Low</option>
+				<option value="2" data-i18n="medium">Medium</option>
+				<option value="3" data-i18n="high">High</option>
+			</select>
+			<label data-i18n="category">Category</label>
+			<select id="task-category"></select>
+			<div class="row end">
+				<button id="modal-cancel" data-i18n="cancel">Cancel</button>
+				<button id="modal-save" data-i18n="save">Save</button>
+			</div>
+		</div>
+	</div>
+
+	<!-- Login Modal -->
+	<div id="login-modal" class="modal hidden">
+		<div class="modal-content">
+			<h3 data-i18n="login">Login</h3>
+			<form id="login-form">
+				<input id="login-email" type="email" placeholder="Email" required />
+				<input id="login-password" type="password" placeholder="Password" required />
+				<div class="row end">
+					<button type="button" id="login-modal-cancel" data-i18n="cancel">Cancel</button>
+					<button type="submit" data-i18n="login">Login</button>
+				</div>
+			</form>
+			<div class="auth-switch">
+				<span data-i18n="noAccount">Don't have an account?</span>
+				<button type="button" id="show-register" data-i18n="register">Register</button>
+			</div>
+		</div>
+	</div>
+
+	<!-- Register Modal -->
+	<div id="register-modal" class="modal hidden">
+		<div class="modal-content">
+			<h3 data-i18n="register">Register</h3>
+			<form id="register-form">
+				<input id="register-email" type="email" placeholder="Email" required />
+				<input id="register-password" type="password" placeholder="Password" required minlength="8" />
+				<input id="register-first-name" type="text" placeholder="First Name" />
+				<input id="register-last-name" type="text" placeholder="Last Name" />
+				<div class="row end">
+					<button type="button" id="register-modal-cancel" data-i18n="cancel">Cancel</button>
+					<button type="submit" data-i18n="register">Register</button>
+				</div>
+			</form>
+			<div class="auth-switch">
+				<span data-i18n="haveAccount">Already have an account?</span>
+				<button type="button" id="show-login" data-i18n="login">Login</button>
+			</div>
+		</div>
+	</div>
+
+	<!-- Password Reset Modal -->
+	<div id="reset-modal" class="modal hidden">
+		<div class="modal-content">
+			<h3 data-i18n="resetPassword">Reset Password</h3>
+			<form id="reset-form">
+				<input id="reset-email" type="email" placeholder="Email" required />
+				<div class="row end">
+					<button type="button" id="reset-modal-cancel" data-i18n="cancel">Cancel</button>
+					<button type="submit" data-i18n="sendReset">Send Reset Link</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<script src="/static/js/app.js"></script>
+</body>
+</html>
+
+
